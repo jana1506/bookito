@@ -1,0 +1,285 @@
+/* Add Book Page Styling */
+/* Inheriting from main styles.css */
+
+/* Main styling from existing theme */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', 'Montserrat', sans-serif;
+    background-color: #10151e;
+    color: #e2e8f0;
+    line-height: 1.6;
+  }
+  
+  /* Custom Properties for Theme */
+  :root {
+    --primary: #3a86ff;
+    --primary-light: #4e95ff;
+    --secondary: #ff006e;
+    --success: #10b981;
+    --warning: #fbbf24;
+    --danger: #ef4444;
+    --dark: #1a1f2b;
+    --darker: #151a24;
+    --light: #e2e8f0;
+    --gray: #64748b;
+    --card-bg: #1e293b;
+    --sidebar-bg: #1a1f2b;
+    --header-bg: #151a24;
+    --border-radius: 12px;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.35);
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  
+  /* Scrollbar Styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: var(--darker);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--gray);
+    border-radius: 4px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+  }
+  
+  /* Add Book Form Styling */
+  .main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px;
+  }
+  
+  .main-header {
+    margin-bottom: 32px;
+  }
+  
+  .main-title h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+  }
+  
+  .main-title p {
+    color: var(--gray);
+    margin: 8px 0 0;
+  }
+  
+  .card {
+    background: var(--card-bg);
+    box-shadow: var(--shadow-md);
+    border-radius: var(--border-radius);
+    padding: 24px;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--primary);
+  }
+  
+  form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: var(--light);
+  }
+  
+  form input, form textarea, form select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--light);
+    font-family: inherit;
+    font-size: 14px;
+    transition: var(--transition);
+  }
+  
+  form input:focus, form textarea:focus, form select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px rgba(58, 134, 255, 0.2);
+  }
+  
+  .btn {
+    padding: 12px 24px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition);
+    min-width: 150px;
+  }
+  
+  .btn:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .btn-outline {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--light);
+  }
+  
+  .btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  
+  /* Color Gradient Selector Styling */
+  .color-gradient-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  
+  .gradient-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    transition: var(--transition);
+    border: 2px solid transparent;
+  }
+  
+  .gradient-option:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+  
+  .gradient-option input[type="radio"] {
+    display: none;
+  }
+  
+  .gradient-option input[type="radio"]:checked + .gradient-preview {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 2px var(--primary);
+  }
+  
+  .gradient-option input[type="radio"]:checked ~ span {
+    color: var(--primary);
+  }
+  
+  .gradient-preview {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    transition: var(--transition);
+    flex-shrink: 0;
+  }
+  
+  .gradient-name {
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  /* Larger Gradient Preview */
+  .gradient-current-preview {
+    width: 100%;
+    height: 120px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .gradient-current-name {
+    font-size: 16px;
+    position: absolute;
+    bottom: 10px;
+    right: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 5px 10px;
+    border-radius: 4px;
+  }
+  
+  /* Message styling */
+  .message {
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  
+  .message.success {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--success);
+    color: var(--success);
+  }
+  
+  .message.error {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid var(--danger);
+    color: var(--danger);
+  }
+  
+  /* Form section */
+  .form-section {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .form-section-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  /* Two column grid for form */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  
+  @media (max-width: 768px) {
+    .form-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  

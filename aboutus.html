@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - BookHaven</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f2e9;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .main-header {
+            background-color: #2c1a1d;
+            color: #fff;
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #f2d0a4;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #f2d0a4;
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            color: #f2d0a4;
+        }
+
+        .nav-menu li a:hover:after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icon {
+            color: #fff;
+            font-size: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .header-icon:hover {
+            color: #f2d0a4;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #f2d0a4;
+            color: #2c1a1d;
+            font-size: 10px;
+            font-weight: bold;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* About Hero Section */
+        .about-hero {
+            background-color: #3a2517;
+            color: #fff;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('/api/placeholder/1400/600') center/cover no-repeat;
+            opacity: 0.2;
+            z-index: 1;
+        }
+
+        .about-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #f2d0a4;
+        }
+
+        .about-hero p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Our Story Section */
+        .our-story {
+            padding: 80px 20px;
+            background-color: #fff;
+        }
+
+        .our-story-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .story-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: 400px;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-content h2 {
+            font-size: 32px;
+            color: #3a2517;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .story-content h2:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 60px;
+            height: 3px;
+            background-color: #f2d0a4;
+        }
+
+        .story-content p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #6d4726;
+            margin-bottom: 20px;
+        }
+
+        /* Mission and Values */
+        .mission-values {
+            padding: 80px 20px;
+            background-color: #f5f2e9;
+        }
+
+        .mission-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            color: #3a2517;
+            font-size: 32px;
+            font-weight: bold;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #d4a76a;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .value-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .value-icon {
+            font-size: 40px;
+            color: #8b5a2b;
+            margin-bottom: 20px;
+        }
+
+        .value-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #3a2517;
+            margin-bottom: 15px;
+        }
+
+        .value-text {
+            color: #6d4726;
+            line-height: 1.6;
+        }
+
+        /* Team Section */
+        .team-section {
+            padding: 80px 20px;
+            background-color: #fff;
+        }
+
+        .team-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .team-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .team-intro p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #6d4726;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .team-member {
+            background-color: #f9f6f0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .member-img {
+            height: 280px;
+            overflow: hidden;
+        }
+
+        .member-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .team-member:hover .member-img img {
+            transform: scale(1.05);
+        }
+
+        .member-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .member-name {
+            font-size: 18px;
+            font-weight: bold;
+            color: #3a2517;
+            margin-bottom: 5px;
+        }
+
+        .member-role {
+            color: #8b5a2b;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .member-bio {
+            font-size: 14px;
+            color: #6d4726;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .member-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .member-social a {
+            color: #8b5a2b;
+            transition: color 0.3s ease;
+        }
+
+        .member-social a:hover {
+            color: #3a2517;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 80px 20px;
+            background-color: #f5f2e9;
+            position: relative;
+        }
+
+        .testimonials-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .testimonial-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            background-color: #f2d0a4;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #3a2517;
+            font-size: 20px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #6d4726;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .author-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .author-info h4 {
+            font-size: 16px;
+            color: #3a2517;
+            margin-bottom: 3px;
+        }
+
+        .author-info p {
+            font-size: 14px;
+            color: #8b5a2b;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 20px;
+            background-color: #fff;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-size: 24px;
+            color: #3a2517;
+            margin-bottom: 20px;
+        }
+
+        .contact-details {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            color: #6d4726;
+        }
+
+        .contact-details li i {
+            color: #8b5a2b;
+            font-size: 18px;
+            margin-right: 15px;
+            margin-top: 5px;
+        }
+
+        .contact-details li span {
+            line-height: 1.6;
+        }
+
+        .contact-hours {
+            margin-bottom: 30px;
+        }
+
+        .contact-hours h4 {
+            font-size: 18px;
+            color: #3a2517;
+            margin-bottom: 10px;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            margin-bottom: 5px;
+            color: #6d4726;
+        }
+
+        .contact-map {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            height: 400px;
+        }
+
+        .contact-map img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #2c1a1d;
+            color: #fff;
+            padding: 60px 20px 30px;
+            position: relative;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-column h3 {
+            color: #f2d0a4;
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 40px;
+            height: 2px;
+            background-color: #f2d0a4;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #a89a94;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #f2d0a4;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: #3d2a2e;
+            color: #f2d0a4;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background-color: #f2d0a4;
+            color: #2c1a1d;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid #3d2a2e;
+            color: #a89a94;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .values-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .our-story-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="home.html" class="logo">
+                <i class="fas fa-book-open"></i>
+                BookHaven
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="index.html">Categories</a></li>
+                    <li><a href="index.html">New Releases</a></li>
+                    <li><a href="index.html">Bestsellers</a></li>
+                    <li><a href="index.html">Promotions</a></li>
+                    <li><a href="#">About Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="header-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="header-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="header-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="header-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Hero Section -->
+    <section class="about-hero">
+        <div class="about-hero-content">
+            <h1>About BookHaven</h1>
+            <p>Founded in 2015, BookHaven has grown from a small corner bookshop to a premier destination for book lovers across the country. Our mission is to connect readers with the perfect books while fostering a love for literature in our community.</p>
+        </div>
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="our-story">
+        <div class="our-story-container">
+            <div class="story-image">
+                <img src="/api/placeholder/600/400" alt="BookHaven Story">
+            </div>
+            <div class="story-content">
+                <h2>Our Story</h2>
+                <p>BookHaven began as a passion project by Emma and David Collins, two lifelong bibliophiles who dreamed of creating a space where books were more than just merchandise—they were gateways to new worlds and perspectives.</p>
+                <p>What started as a small, cozy bookshop in downtown Reading City has evolved into a nationwide online presence, but our core values remain unchanged. We still hand-select every title we add to our collection, emphasizing quality, diversity, and the transformative power of literature.</p>
+                <p>Over the past decade, we've built a community of readers who share our enthusiasm for the written word. Through book clubs, author events, literacy programs, and our carefully curated selections, we continue to spread the joy of reading to people of all ages and backgrounds.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission and Values -->
+    <section class="mission-values">
+        <div class="mission-container">
+            <h2 class="section-title">Our Mission & Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h3 class="value-title">Literacy for All</h3>
+                    <p class="value-text">We believe that books and reading should be accessible to everyone. That's why we support literacy programs and donate books to schools and libraries in underserved communities.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3 class="value-title">Community Building</h3>
+                    <p class="value-text">Books have the power to bring people together. Through our online and offline events, we create spaces for readers to connect, discuss, and grow together.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-globe-americas"></i>
+                    </div>
+                    <h3 class="value-title">Sustainability</h3>
+                    <p class="value-text">We're committed to environmentally responsible practices, from our eco-friendly packaging to our partnerships with publishers who use sustainable materials.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="team-container">
+            <h2 class="section-title">Meet Our Team</h2>
+            <div class="team-intro">
+                <p>Our team is made up of passionate readers, seasoned booksellers, and literature experts who are dedicated to connecting you with your next favorite book.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-member">
+                    <div class="member-img">
+                        <img src="/api/placeholder/400/400" alt="Emma Collins - Founder & CEO">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Emma Collins</h3>
+                        <p class="member-role">Founder & CEO</p>
+                        <p class="member-bio">Literature professor turned entrepreneur with a passion for classic novels and discovering new literary voices.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-img">
+                        <img src="/api/placeholder/400/400" alt="David Collins - Co-Founder & COO">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">David Collins</h3>
+                        <p class="member-role">Co-Founder & COO</p>
+                        <p class="member-bio">Former publishing executive with 20 years of experience and an extensive knowledge of non-fiction literature.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-img">
+                        <img src="/api/placeholder/400/400" alt="Sophia Chen - Head Curator">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Sophia Chen</h3>
+                        <p class="member-role">Head Curator</p>
+                        <p class="member-bio">Literature MA with a keen eye for emerging authors and a specialty in contemporary fiction from around the world.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <div class="member-img">
+                        <img src="/api/placeholder/400/400" alt="Marcus Johnson - Community Manager">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Marcus Johnson</h3>
+                        <p class="member-role">Community Manager</p>
+                        <p class="member-bio">Former librarian and book club enthusiast who oversees our events, partnerships, and community initiatives.</p>
+                        <div class="member-social">
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="testimonials-container">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">"BookHaven's personalized recommendations have introduced me to authors I never would have discovered on my own. Their service is exceptional, and their passion for books is evident in everything they do."</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="/api/placeholder/100/100" alt="Sarah T.">
+                        </div>
+                        <div class="author-info">
+                            <h4>Sarah T.</h4>
+                            <p>Loyal Customer Since 2018</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">"As a parent, I appreciate BookHaven's thoughtful curation of children's books. Their staff takes the time to understand my kids' interests and help them develop a genuine love for reading."</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="/api/placeholder/100/100" alt="Michael P.">
+                        </div>
+                        <div class="author-info">
+                            <h4>Michael P.</h4>
+                            <p>Family Book Club Member</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="quote-icon">
+                        <i class="fas fa-quote-left"></i>
+                    </div>
+                    <p class="testimonial-text">"The monthly subscription boxes are incredible! Each selection feels like it was chosen just for me, and I love the little extras they include. BookHaven has transformed my reading experience."</p>
+                    <div class="testimonial-author">
+                        <div class="author-img">
+                            <img src="/api/placeholder/100/100" alt="Elena M.">
+                        </div>
+                        <div class="author-info">
+                            <h4>Elena M.</h4>
+                            <p>Premium Member</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="contact-container">
+            <h2 class="section-title">Visit or Contact Us</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <ul class="contact-details">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Book Street, Reading City, RC 12345</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>info@bookhaven.com</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="contact-hours">
+                        <h4>Opening Hours</h4>
+                        <ul class="hours-list">
+                            <li>Monday - Friday: 9AM - 8PM</li>
+                            <li>Saturday: 10AM - 6PM</li>
+                            <li>Sunday: 12PM - 5PM</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <img src="/api/placeholder/600/400" alt="BookHaven Location Map">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>BookHaven</h3>
+                <p style="color: #a89a94; margin-bottom: 20px; font-size: 14px; line-height: 1.6;">Your premium destination for books of

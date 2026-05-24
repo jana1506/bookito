@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookHaven - Your Shopping Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f5f2e9;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .main-header {
+            background-color: #2c1a1d;
+            color: #fff;
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #f2d0a4;
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 28px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-menu li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #f2d0a4;
+            bottom: -5px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu li a:hover {
+            color: #f2d0a4;
+        }
+
+        .nav-menu li a:hover:after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .header-icon {
+            color: #fff;
+            font-size: 20px;
+            position: relative;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .header-icon:hover {
+            color: #f2d0a4;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #f2d0a4;
+            color: #2c1a1d;
+            font-size: 10px;
+            font-weight: bold;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Cart Page Styles */
+        .cart-page {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            font-size: 32px;
+            color: #3a2517;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .page-title:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background-color: #d4a76a;
+        }
+
+        .cart-container {
+            display: flex;
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .cart-items {
+            flex: 1;
+            background: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 60px 0;
+        }
+
+        .empty-cart i {
+            font-size: 60px;
+            color: #d4a76a;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart h3 {
+            font-size: 24px;
+            color: #3a2517;
+            margin-bottom: 15px;
+        }
+
+        .empty-cart p {
+            color: #6d4726;
+            margin-bottom: 25px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            padding: 20px 0;
+            border-bottom: 1px solid #f0e6d2;
+            position: relative;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-image {
+            width: 120px;
+            height: 180px;
+            margin-right: 25px;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #3a2517;
+            margin-bottom: 8px;
+        }
+
+        .item-author {
+            font-size: 14px;
+            color: #8b5a2b;
+            margin-bottom: 15px;
+        }
+
+        .item-meta {
+            display: flex;
+            gap: 15px;
+            color: #6d4726;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .meta-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .item-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #6d4726;
+            margin-bottom: 15px;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            border: 1px solid #d4a76a;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f9f6f0;
+            border: none;
+            color: #8b5a2b;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .qty-btn:hover {
+            background: #f2d0a4;
+        }
+
+        .qty-input {
+            width: 45px;
+            height: 35px;
+            border: none;
+            text-align: center;
+            font-size: 16px;
+            color: #3a2517;
+            border-left: 1px solid #d4a76a;
+            border-right: 1px solid #d4a76a;
+        }
+
+        .action-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #8b5a2b;
+            font-size: 14px;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .action-link:hover {
+            color: #6d4726;
+            text-decoration: underline;
+        }
+
+        .remove-item {
+            position: absolute;
+            top: 20px;
+            right: 0;
+            color: #8b5a2b;
+            font-size: 16px;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .remove-item:hover {
+            color: #6d4726;
+        }
+
+        .discount-label {
+            display: inline-block;
+            background-color: #f2d0a4;
+            color: #3a2517;
+            font-size: 12px;
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-left: 10px;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #8b5a2b;
+            font-size: 14px;
+            font-weight: normal;
+            margin-left: 8px;
+        }
+
+        .cart-summary {
+            width: 350px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-title {
+            font-size: 20px;
+            color: #3a2517;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f0e6d2;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: #6d4726;
+            font-size: 16px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            margin-top: 15px;
+            border-top: 1px solid #f0e6d2;
+            font-weight: bold;
+            color: #3a2517;
+            font-size: 18px;
+        }
+
+        .coupon-form {
+            margin: 20px 0;
+            display: flex;
+            border: 1px solid #d4a76a;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .coupon-input {
+            flex: 1;
+            padding: 12px 15px;
+            border: none;
+            font-size: 14px;
+        }
+
+        .coupon-btn {
+            padding: 12px 15px;
+            background: #8b5a2b;
+            color: #fff;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .coupon-btn:hover {
+            background: #6d4726;
+        }
+
+        .checkout-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: #8b5a2b;
+            color: #fff;
+            text-align: center;
+            border-radius: 5px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .checkout-btn:hover {
+            background: #6d4726;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .payment-methods {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .payment-methods p {
+            color: #8b5a2b;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .payment-icons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .payment-icons i {
+            font-size: 24px;
+            color: #6d4726;
+        }
+
+        .continue-shopping {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #8b5a2b;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: color 0.3s ease;
+        }
+
+        .continue-shopping:hover {
+            color: #6d4726;
+        }
+
+        .continue-shopping i {
+            font-size: 14px;
+        }
+
+        .related-section {
+            margin-top: 60px;
+            padding-top: 60px;
+            border-top: 1px solid #d4a76a;
+        }
+
+        .related-title {
+            font-size: 24px;
+            color: #3a2517;
+            margin-bottom: 30px;
+        }
+
+        .related-books {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .book-item {
+            width: 100%;
+        }
+
+        .book-cover {
+            height: 280px;
+            position: relative;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+        }
+
+        .book-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .book-item:hover .book-cover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .book-details {
+            text-align: center;
+        }
+
+        .book-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #3a2517;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .book-author {
+            font-size: 14px;
+            color: #8b5a2b;
+            margin-bottom: 8px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .book-price {
+            font-weight: bold;
+            color: #6d4726;
+        }
+
+        /* Wave decoration */
+        .wave-decoration {
+            position: relative;
+            height: 100px;
+            margin-top: 60px;
+            overflow: hidden;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #2c1a1d;
+            color: #fff;
+            padding: 60px 20px 30px;
+            position: relative;
+            margin-top: auto;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        .footer-column h3 {
+            color: #f2d0a4;
+            font-size: 20px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 40px;
+            height: 2px;
+            background-color: #f2d0a4;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #a89a94;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #f2d0a4;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: #3d2a2e;
+            color: #f2d0a4;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background-color: #f2d0a4;
+            color: #2c1a1d;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 40px;
+            margin-top: 40px;
+            border-top: 1px solid #3d2a2e;
+            color: #a89a94;
+            font-size: 14px;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo">
+                <i class="fas fa-book-open"></i>
+                Bookito
+            </a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="home.html">Home</a></li>
+                    <li><a href="index.html">Categories</a></li>
+                    <li><a href="#">About Us</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <div class="header-icon">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="header-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="header-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <div class="header-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">3</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Page Content -->
+    <main class="cart-page">
+        <h1 class="page-title">Your Shopping Cart</h1>
+        
+        <div class="cart-container">
+            <div class="cart-items">
+                <!-- Cart Item 1 -->
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="book cover9.jpg" alt="The Silent Echo">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">The Silent Echo</h3>
+                        <p class="item-author">By Maria Johnson</p>
+                        <div class="item-meta">
+                            <span class="meta-badge"><i class="fas fa-book"></i> Hardcover</span>
+                            <span class="meta-badge"><i class="fas fa-check"></i> In Stock</span>
+                        </div>
+                        <p class="item-price">$15.19 <span class="original-price">$18.99</span> <span class="discount-label">20% OFF</span></p>
+                        <div class="item-actions">
+                            <div class="quantity-selector">
+                                <button class="qty-btn">-</button>
+                                <input type="text" class="qty-input" value="1" readonly>
+                                <button class="qty-btn">+</button>
+                            </div>
+                            <a href="#" class="action-link"><i class="fas fa-heart"></i> Save for later</a>
+                        </div>
+                    </div>
+                    <div class="remove-item">
+                        <i class="fas fa-times"></i>
+                    </div>
+                </div>
+                
+                <!-- Cart Item 2 -->
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="book cover3.jpg" alt="Whispers of Time">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">Whispers of Time</h3>
+                        <p class="item-author">By Sarah Parker</p>
+                        <div class="item-meta">
+                            <span class="meta-badge"><i class="fas fa-book"></i> Paperback</span>
+                            <span class="meta-badge"><i class="fas fa-check"></i> In Stock</span>
+                        </div>
+                        <p class="item-price">$14.24 <span class="original-price">$16.75</span> <span class="discount-label">15% OFF</span></p>
+                        <div class="item-actions">
+                            <div class="quantity-selector">
+                                <button class="qty-btn">-</button>
+                                <input type="text" class="qty-input" value="1" readonly>
+                                <button class="qty-btn">+</button>
+                            </div>
+                            <a href="#" class="action-link"><i class="fas fa-heart"></i> Save for later</a>
+                        </div>
+                    </div>
+                    <div class="remove-item">
+                        <i class="fas fa-times"></i>
+                    </div>
+                </div>
+                
+                <!-- Cart Item 3 -->
+                <div class="cart-item">
+                    <div class="item-image">
+                        <img src="book cover7.jpg" alt="Secrets of the Deep">
+                    </div>
+                    <div class="item-details">
+                        <h3 class="item-title">Secrets of the Deep</h3>
+                        <p class="item-author">By Emily Donovan</p>
+                        <div class="item-meta">
+                            <span class="meta-badge"><i class="fas fa-book"></i> Hardcover</span>
+                            <span class="meta-badge"><i class="fas fa-check"></i> In Stock</span>
+                        </div>
+                        <p class="item-price">$14.44 <span class="original-price">$19.25</span> <span class="discount-label">25% OFF</span></p>
+                        <div class="item-actions">
+                            <div class="quantity-selector">
+                                <button class="qty-btn">-</button>
+                                <input type="text" class="qty-input" value="1" readonly>
+                                <button class="qty-btn">+</button>
+                            </div>
+                            <a href="#" class="action-link"><i class="fas fa-heart"></i> Save for later</a>
+                        </div>
+                    </div>
+                    <div class="remove-item">
+                        <i class="fas fa-times"></i>
+                    </div>
+                </div>
+                
+                <!-- Continue Shopping Button -->
+                <a href="#" class="continue-shopping">
+                    <i class="fas fa-arrow-left"></i> Continue Shopping
+                </a>
+            </div>
+            
+            <!-- Cart Summary -->
+            <div class="cart-summary">
+                <h3 class="summary-title">Order Summary</h3>
+                
+                <div class="summary-row">
+                    <span>Subtotal (3 items)</span>
+                    <span>$43.87</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Discount</span>
+                    <span>-$11.12</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Shipping</span>
+                    <span>Free</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span>Tax</span>
+                    <span>$3.28</span>
+                </div>
+                
+                <div class="total-row">
+                    <span>Total</span>
+                    <span>$36.03</span>
+                </div>
+                
+                <!-- Coupon Form -->
+                <form class="coupon-form">
+                    <input type="text" class="coupon-input" placeholder="Enter coupon code">
+                    <button type="submit" class="coupon-btn">Apply</button>
+                </form>
+                
+                <!-- Checkout Button -->
+                <a href="#" class="checkout-btn">Proceed to Checkout</a>
+                
+                <!-- Payment Methods -->
+                <div class="payment-methods">
+                    <p>We Accept</p>
+                    <div class="payment-icons">
+                        <i class="fab fa-cc-visa"></i>
+                        <i class="fab fa-cc-mastercard"></i>
+                        <i class="fab fa-cc-amex"></i>
+                        <i class="fab fa-cc-paypal"></i>
+                        <i class="fab fa-cc-apple-pay"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Related Books Section -->
+        <div class="related-section">
+            <h2 class="related-title">You May Also Like</h2>
+            <div class="related-books">
+                <div class="book-item">
+                    <div class="book-cover">
+                        <img src="book cover4.jpg" alt="Book 1">
+                    </div>
+                    <div class="book-details">
+                        <h3 class="book-title">Beyond the Horizon</h3>
+                        <p class="book-author">By Thomas Reed</p>
+                        <p class="book-price">$21.50</p>
+                    </div>
+                </div>
+                
+                <div class="book-item">
+                    <div class="book-cover">
+                        <img src="book cover8.jpg" alt="Book 2">
+                    </div>
+                    <div class="book-details">
+                        <h3 class="book-title">The Last Guardian</h3>
+                        <p class="book-author">By Michael Chen</p>
+                        <p class="book-price">$24.99</p>
+                    </div>
+                </div>
+                
+                <div class="book-item">
+                    <div class="book-cover">
+                        <img src="book cover5.jpg" alt="Book 3">
+                    </div>
+                    <div class="book-details">
+                        <h3 class="book-title">Midnight Chronicles</h3>
+                        <p class="book-author">By Jason Williams</p>
+                        <p class="book-price">$17.99</p>
+                    </div>
+                </div>
+                
+                <div class="book-item">
+                    <div class="book-cover">
+                        <img src="book cover10.jpg" alt="Book 4">
+                    </div>
+                    <div class="book-details">
+                        <h3 class="book-title">Echoes of Eternity</h3>
+                        <p class="book-author">By Elizabeth Morgan</p>
+                        <p class="book-price">$19.75</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Wave Decoration -->
+    <div class="wave-decoration">
+        <svg viewBox="0 0 1200 120" preserveAspectRatio="none" style="width: 100%; height: 100%;">
+            <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" fill="#2c1a1d"></path>
+        </svg>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>BookHaven</h3>
+                <p style="color: #a89a94; margin-bottom: 20px; font-size: 14px; line-height: 1.6;">Your premium destination for books of all genres. Discover, read, and share the joy of literature.</p>
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">New Releases</a></li>
+                    <li><a href="#">Bestsellers</a></li>
+                    <li><a href="#">Promotions</a></li>
+                    <li><a href="#">About Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Customer Service</h3>
+                <ul class="footer-links">
